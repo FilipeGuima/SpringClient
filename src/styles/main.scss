@@ -1,0 +1,49 @@
+@use "variables" as *;
+@import "bootstrap/scss/bootstrap";
+
+// Nesting
+body {
+  font-family: $font-stack;
+  background-color: #f8f9fa;
+
+  .container {
+    max-width: 900px;
+  }
+}
+
+// Mixin
+@mixin card-style {
+  background-color: white;
+  border-radius: $border-radius-custom;
+  box-shadow: $shadow-light;
+  padding: 1.5rem;
+}
+
+#section-search,
+#section-add {
+  @include card-style;
+}
+
+#search-results {
+  table {
+    margin-top: 1rem;
+  }
+
+  .no-results {
+    color: #6c757d;
+    font-style: italic;
+    margin-top: 1rem;
+  }
+}
+
+#add-result {
+  .success-message {
+    color: $success;
+    font-weight: bold;
+  }
+
+  .error-message {
+    color: $danger;
+    font-weight: bold;
+  }
+}
